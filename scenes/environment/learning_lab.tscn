@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cs2851g8ppjxl"]
+
+[ext_resource type="PackedScene" uid="uid://bpjat8atmm04e" path="res://scenes/objects/interactive_object.tscn" id="1_12cqd"]
+[ext_resource type="PackedScene" uid="uid://dgbih0yh0yro0" path="res://scenes/stations/learning_station.tscn" id="2_b03tr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jxc4u"]
+size = Vector3(20, 0.2, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qgcb2"]
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_ssakh"]
+size = Vector3(20, 0.2, 20)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jxc4u"]
+
+[sub_resource type="Sky" id="Sky_ssakh"]
+sky_material = SubResource("ProceduralSkyMaterial_jxc4u")
+
+[sub_resource type="Environment" id="Environment_yklqm"]
+background_mode = 2
+sky = SubResource("Sky_ssakh")
+
+[sub_resource type="BoxMesh" id="BoxMesh_yklqm"]
+
+[node name="LearningLab" type="Node3D" unique_id=1472478301]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=857660396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=2111786826]
+shape = SubResource("BoxShape3D_jxc4u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1143852765]
+material_override = SubResource("StandardMaterial3D_qgcb2")
+mesh = SubResource("BoxMesh_ssakh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1555943158]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1108854355]
+environment = SubResource("Environment_yklqm")
+
+[node name="TestCube" type="MeshInstance3D" parent="." unique_id=1582540491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+visible = false
+layers = 2
+mesh = SubResource("BoxMesh_yklqm")
+
+[node name="InteractiveCube01" parent="." unique_id=414308042 instance=ExtResource("1_12cqd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, -3)
+object_id = "station_001"
+display_name = "Learning Station 1"
+
+[node name="InteractiveCube02" parent="." unique_id=2052570258 instance=ExtResource("1_12cqd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -3)
+object_id = "station_002"
+display_name = "Learning Station 2"
+
+[node name="InteractiveCube03" parent="." unique_id=1343408985 instance=ExtResource("1_12cqd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -3)
+object_id = "station_003"
+display_name = "Learning Station 3"
+
+[node name="LearningStations" type="Node3D" parent="." unique_id=646419133]
+
+[node name="LearningStation01" parent="LearningStations" unique_id=1464237690 instance=ExtResource("2_b03tr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -5)
+station_title = "Python Lists"
+station_description = "Learn how Python lists store ordered and mutable collections of elements."
+learning_objective = "Create, access and modify Python lists using indices and common list methods."
+object_id = "learning_001"
+display_name = "Python Lists"
+
+[node name="LearningStation02" parent="LearningStations" unique_id=129116800 instance=ExtResource("2_b03tr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -5)
+station_title = "Python Tuples"
+station_description = "Explore ordered and immutable collections in Python and compare tuples with lists."
+learning_objective = "Explain the difference between mutable and immutable data structures and identify appropriate use cases for tuples."
+task_type = "explore"
+difficulty_level = 2
+object_id = "learning_002"
+display_name = "Python Tuples"
+interaction_hint = "Press E to explore"
+
+[node name="LearningStation03" parent="LearningStations" unique_id=965053081 instance=ExtResource("2_b03tr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, -5)
+station_title = "Python Dictionaries"
+station_description = "Discover how Python dictionaries organize information using key-value pairs."
+learning_objective = "Identify key-value relationships and distinguish dictionaries from lists and tuples."
+task_type = "classification"
+difficulty_level = 3
+estimated_duration = 7
+object_id = "learning_003"
+display_name = "Python Dictionaries"
+interaction_hint = "Press E to start classification"

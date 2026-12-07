@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dgbih0yh0yro0"]
+
+[ext_resource type="PackedScene" uid="uid://bpjat8atmm04e" path="res://scenes/objects/interactive_object.tscn" id="1_xfia1"]
+[ext_resource type="Script" uid="uid://cfuc4rc1dg0ho" path="res://scenes/stations/learning_station.gd" id="2_lt8pi"]
+[ext_resource type="Script" uid="uid://ds6o02r2ttu78" path="res://scenes/stations/station_visual.gd" id="3_yewim"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lt8pi"]
+albedo_color = Color(0.14509805, 0.54509807, 0.78431374, 1)
+metallic = 0.15
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yewim"]
+
+[node name="LearningStation" unique_id=414308042 instance=ExtResource("1_xfia1")]
+script = ExtResource("2_lt8pi")
+station_title = "Learning Station"
+station_description = "Description of the learning station."
+learning_objective = "Define the learning objective here."
+task_type = "flashcard"
+difficulty_level = 1
+estimated_duration = 5
+object_id = "station_template"
+display_name = "Learning Station"
+interaction_hint = "Press E to start learning"
+
+[node name="MeshInstance3D" parent="." index="0" unique_id=1425340050]
+material_override = SubResource("StandardMaterial3D_lt8pi")
+material_overlay = SubResource("StandardMaterial3D_yewim")
+
+[node name="Label3D" parent="." index="2" unique_id=1809158856]
+text = "Learning Station"
+font_size = 48
+
+[node name="StationVisual" type="Node3D" parent="." index="3" unique_id=389992473]
+script = ExtResource("3_yewim")
+emission_energy = 0.3

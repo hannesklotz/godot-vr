@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b00ms75ba7lqv"]
+
+[ext_resource type="PackedScene" uid="uid://cs2851g8ppjxl" path="res://scenes/environment/learning_lab.tscn" id="1_i4cec"]
+[ext_resource type="PackedScene" uid="uid://dqeagqkr4vg00" path="res://scenes/player/DesktopPlayer.tscn" id="2_2dmjg"]
+
+[node name="Main" type="Node3D" unique_id=1272194376]
+
+[node name="LearningLab" parent="." unique_id=1472478301 instance=ExtResource("1_i4cec")]
+
+[node name="DesktopPlayer" parent="." unique_id=1600875695 instance=ExtResource("2_2dmjg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 3)

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dqeagqkr4vg00"]
+
+[ext_resource type="Script" uid="uid://csv5ltggm63kt" path="res://scenes/core/desktop_player.gd" id="1_3gblk"]
+[ext_resource type="PackedScene" uid="uid://2q66amhwsnxf" path="res://scenes/ui/interaction_hud.tscn" id="2_gw4yd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yklqm"]
+radius = 0.3
+height = 1.8
+
+[node name="DesktopPlayer" type="CharacterBody3D" unique_id=1600875695]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_3gblk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2056956458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_yklqm")
+
+[node name="Head" type="Node3D" parent="." unique_id=2119250861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1351827326]
+current = true
+far = 100.0
+
+[node name="InteractionRay" type="RayCast3D" parent="Head/Camera3D" unique_id=72173497]
+target_position = Vector3(0, 0, -3)
+collision_mask = 2
+
+[node name="InteractionHUD" parent="." unique_id=729658377 instance=ExtResource("2_gw4yd")]

@@ -1,0 +1,23 @@
+# Godot cache
+.godot/
+
+# Exported builds
+/builds/
+/exports/
+
+# C# / Mono
+.mono/
+bin/
+obj/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Credentials
+.env
+export_credentials.cfg
