@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://cs5pfrgmphqxy" path="res://scripts/testing/station_test_controller.gd" id="3_2dmjg"]
 [ext_resource type="PackedScene" uid="uid://be0e3qbfn5oha" path="res://scenes/ui/learning_station_ui.tscn" id="4_b6u03"]
 [ext_resource type="Script" uid="uid://brcegfk76cf51" path="res://scripts/controllers/learning_session_controller.gd" id="5_ebys2"]
+[ext_resource type="PackedScene" uid="uid://b1luwohcfjbhe" path="res://scenes/ui/flashcard_task_ui.tscn" id="6_44pk5"]
+[ext_resource type="Script" uid="uid://d2in5s87yd4y6" path="res://scripts/controllers/learning_task_controller.gd" id="7_phv0v"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jvmw0"]
 
@@ -14,6 +16,9 @@
 
 [node name="MeshInstance3D" parent="LearningLab/Floor" parent_id_path=PackedInt32Array(1472478301, 857660396) index="1" unique_id=1143852765]
 material_override = SubResource("StandardMaterial3D_jvmw0")
+
+[node name="LearningStation01" parent="LearningLab/LearningStations" parent_id_path=PackedInt32Array(1472478301, 646419133) index="0" unique_id=1464237690]
+difficulty_level = 2
 
 [node name="DesktopPlayer" parent="." unique_id=1600875695 instance=ExtResource("2_2dmjg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 3)
@@ -30,5 +35,12 @@ script = ExtResource("5_ebys2")
 player = NodePath("../DesktopPlayer")
 learning_ui = NodePath("../LearningStationUI")
 stations_container = NodePath("../LearningLab/LearningStations")
+
+[node name="FlashcardTaskUI" parent="." unique_id=1010209267 instance=ExtResource("6_44pk5")]
+
+[node name="LearningTaskController" type="Node" parent="." unique_id=698938841 node_paths=PackedStringArray("session_controller", "flashcard_ui")]
+script = ExtResource("7_phv0v")
+session_controller = NodePath("../LearningSessionController")
+flashcard_ui = NodePath("../FlashcardTaskUI")
 
 [editable path="LearningLab"]

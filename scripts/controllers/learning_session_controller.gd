@@ -3,14 +3,16 @@
 # Project: EduQuestVR
 # Module: LearningSessionController
 # Description: Coordinates educational sessions
-# Version: Phase 3C
+# Version: Phase 3D
 # ==================================================
 
 class_name LearningSessionController
 extends Node
 
 
+# ==================================================
 # Script dependencies
+# ==================================================
 
 const DesktopPlayerType = preload(
 	"res://scenes/core/desktop_player.gd"
@@ -21,27 +23,35 @@ const LearningStationUIType = preload(
 )
 
 
+# ==================================================
 # Configuration
+# ==================================================
 
 @export var player: DesktopPlayerType
 @export var learning_ui: LearningStationUIType
 @export var stations_container: Node3D
 
 
+# ==================================================
 # Session signals
+# ==================================================
 
 signal session_started(station: LearningStation)
 signal session_ended(station: LearningStation)
 signal task_requested(station: LearningStation)
 
 
+# ==================================================
 # Runtime state
+# ==================================================
 
 var registered_stations: Array[LearningStation] = []
 var active_station: LearningStation = null
 
 
+# ==================================================
 # Initialization
+# ==================================================
 
 func _ready() -> void:
 
@@ -73,7 +83,9 @@ func _ready() -> void:
 	print("[LearningSession] Controller initialized")
 
 
+# ==================================================
 # Register all existing stations
+# ==================================================
 
 func register_stations() -> void:
 
@@ -89,7 +101,9 @@ func register_stations() -> void:
 	)
 
 
+# ==================================================
 # Register individual station
+# ==================================================
 
 func register_station(station: LearningStation) -> void:
 
@@ -123,7 +137,9 @@ func register_station(station: LearningStation) -> void:
 	)
 
 
+# ==================================================
 # Handle station activation
+# ==================================================
 
 func _on_station_activated(
 	station: LearningStation
@@ -153,7 +169,9 @@ func _on_station_activated(
 	session_started.emit(station)
 
 
+# ==================================================
 # Handle cancellation requested by UI
+# ==================================================
 
 func _on_cancel_requested() -> void:
 
@@ -163,13 +181,25 @@ func _on_cancel_requested() -> void:
 	active_station.cancel_station()
 
 
+# ==================================================
 # Handle task request
+# Updated for Phase 3D
+# ==================================================
 
 func _on_continue_requested(
 	station: LearningStation
 ) -> void:
 
+	# Verify that a learning session exists
+	if not is_instance_valid(active_station):
+		return
+
+	# Verify that the requested station is active
 	if station != active_station:
+		return
+
+	# Verify the station state
+	if not station.is_active():
 		return
 
 	print(
@@ -179,10 +209,13 @@ func _on_continue_requested(
 		station.task_type
 	)
 
+	# Notify the LearningTaskController
 	task_requested.emit(station)
 
 
+# ==================================================
 # Handle state machine events
+# ==================================================
 
 func _on_station_cancelled(
 	station: LearningStation
@@ -211,7 +244,9 @@ func _on_station_reset(
 		end_session()
 
 
+# ==================================================
 # End current learning session
+# ==================================================
 
 func end_session() -> void:
 
@@ -234,7 +269,9 @@ func end_session() -> void:
 	session_ended.emit(previous_station)
 
 
+# ==================================================
 # Session information
+# ==================================================
 
 func has_active_session() -> bool:
 

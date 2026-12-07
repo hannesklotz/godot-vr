@@ -1,0 +1,74 @@
+
+{
+	"schema_version": "1.0",
+	"task_id": "python_lists_001",
+	"station_id": "learning_001",
+	"task_type": "flashcard",
+	"title": "Python Lists",
+	"description": "Test your knowledge of Python lists.",
+	"learning_objective": "Create, access and modify Python lists.",
+	"difficulty_level": 2,
+	"estimated_duration": 5,
+	"questions": [
+		{
+			"question_id": "q001",
+			"question": "Which statement correctly creates a Python list?",
+			"answers": [
+				"numbers = (1, 2, 3)",
+				"numbers = [1, 2, 3]",
+				"numbers = {1, 2, 3}",
+                "numbers = \"1, 2, 3\""
+			],
+			"correct_answer": 1,
+			"explanation": "Python lists are created using square brackets."
+		},
+		{
+			"question_id": "q002",
+			"question": "What is the output of numbers[1] if numbers = [10, 20, 30]?",
+			"answers": [
+				"10",
+				"30",
+				"20",
+                "IndexError"
+			],
+			"correct_answer": 2,
+			"explanation": "Python uses zero-based indexing. Index 1 accesses the second element."
+		},
+		{
+			"question_id": "q003",
+			"question": "Which method adds an element to the end of a list?",
+			"answers": [
+				"append()",
+				"add()",
+				"push()",
+                "extend_one()"
+			],
+			"correct_answer": 0,
+			"explanation": "The append() method adds one element to the end of a list."
+		},
+		{
+			"question_id": "q004",
+			"question": "What is the result of len([5, 10, 15, 20])?",
+			"answers": [
+				"20",
+				"3",
+				"50",
+                "4"
+			],
+			"correct_answer": 3,
+			"explanation": "The len() function returns the number of elements in a list."
+		},
+		{
+			"question_id": "q005",
+			"question": "Which statement about Python lists is correct?",
+			"answers": [
+				"Lists cannot contain duplicate values.",
+				"Lists are mutable.",
+				"Lists can only contain integers.",
+                "Lists cannot be modified after creation."
+			],
+			"correct_answer": 1,
+			"explanation": "Lists are mutable. Elements can be added, removed or modified."
+		}
+	]
+}

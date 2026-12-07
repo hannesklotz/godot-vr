@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://b1luwohcfjbhe"]
+
+[ext_resource type="Script" uid="uid://dogp3agulj21" path="res://scenes/ui/flashcard_task_ui.gd" id="1_a8eug"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6uifw"]
+bg_color = Color(0.1254902, 0.16078432, 0.21960784, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32156864, 0.3764706, 0.44313726, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a8eug"]
+bg_color = Color(0.20392157, 0.2509804, 0.32156864, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o1je4"]
+bg_color = Color(0.14509805, 0.54509807, 0.78431374, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="FlashcardTaskUI" type="CanvasLayer" unique_id=1010209267]
+layer = 30
+script = ExtResource("1_a8eug")
+
+[node name="UIRoot" type="Control" parent="." unique_id=1728969627]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundDim" type="ColorRect" parent="UIRoot" unique_id=1369510099]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7019608)
+
+[node name="CenterContainer" type="CenterContainer" parent="UIRoot" unique_id=1307293013]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="UIRoot/CenterContainer" unique_id=1107196501]
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6uifw")
+
+[node name="ContentMargin" type="MarginContainer" parent="UIRoot/CenterContainer/MainPanel" unique_id=986618510]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="Content" type="VBoxContainer" parent="UIRoot/CenterContainer/MainPanel/ContentMargin" unique_id=1614945503]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content" unique_id=193548885]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Python Lists"
+
+[node name="ProgressLabel" type="Label" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content" unique_id=1832217733]
+layout_mode = 2
+text = "Question 1 / 5"
+
+[node name="ProgressBar" type="ProgressBar" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content" unique_id=594713931]
+custom_minimum_size = Vector2(8, 0)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_a8eug")
+theme_override_styles/fill = SubResource("StyleBoxFlat_o1je4")
+value = 20.0
+show_percentage = false
+
+[node name="Separator" type="HSeparator" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content" unique_id=1149653619]
+layout_mode = 2
+
+[node name="QuestionLabel" type="Label" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content" unique_id=958948120]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Question text"
+autowrap_mode = 3
+
+[node name="Answers" type="VBoxContainer" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content" unique_id=1600788841]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AnswerA" type="Button" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content/Answers" unique_id=332904591]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+text = "A – Answer 1"
+alignment = 0
+
+[node name="AnswerB" type="Button" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content/Answers" unique_id=161092907]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+text = "B – Answer 2"
+alignment = 0
+
+[node name="AnswerC" type="Button" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content/Answers" unique_id=246645790]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+text = "C – Answer 3"
+alignment = 0
+
+[node name="AnswerD" type="Button" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content/Answers" unique_id=334994663]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+toggle_mode = true
+text = "D – Answer 4"
+alignment = 0
+
+[node name="FeedbackLabel" type="Label" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content" unique_id=193842819]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Select an answer."
+autowrap_mode = 3
+
+[node name="ButtonRow" type="HBoxContainer" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content" unique_id=363876125]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CancelButton" type="Button" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content/ButtonRow" unique_id=748640986]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancel"
+
+[node name="SubmitButton" type="Button" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content/ButtonRow" unique_id=858994045]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Submit Answer"
+
+[node name="NextButton" type="Button" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/Content/ButtonRow" unique_id=1980099741]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Next Question	"

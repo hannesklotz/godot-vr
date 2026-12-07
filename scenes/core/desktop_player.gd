@@ -211,6 +211,8 @@ func update_interaction_hud() -> void:
 func set_controls_enabled(enabled: bool) -> void:
 
 	controls_enabled = enabled
+	if is_instance_valid(interaction_hud):
+		interaction_hud.visible = enabled
 
 	if enabled:
 
