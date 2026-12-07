@@ -3,6 +3,7 @@
 # Project: EduQuestVR
 # Module: StationVisual
 # Description: State-dependent station appearance
+# Version: Phase 3C
 # ==================================================
 
 class_name StationVisual
@@ -30,11 +31,8 @@ var emission_energy: float = 0.25
 # Node references
 # ==================================================
 
-@onready var station_mesh: MeshInstance3D = \
-	$"../MeshInstance3D"
-
-@onready var station_label: Label3D = \
-	$"../Label3D"
+@onready var station_mesh: MeshInstance3D = $"../MeshInstance3D"
+@onready var station_label: Label3D = $"../Label3D"
 
 var station_material: StandardMaterial3D
 
@@ -44,7 +42,6 @@ var station_material: StandardMaterial3D
 # ==================================================
 
 func _ready() -> void:
-
 	initialize_material()
 
 
@@ -54,31 +51,19 @@ func _ready() -> void:
 
 func initialize_material() -> void:
 
-	var source_material: Material = \
-		station_mesh.material_override
+	if station_material != null:
+		return
 
-	if source_material == null:
+	station_material = StandardMaterial3D.new()
 
-		if station_mesh.mesh != null:
+	station_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 
-			if station_mesh.mesh.get_surface_count() > 0:
+	station_material.metallic = 0.0
+	station_material.roughness = 0.8
+	station_material.albedo_color = available_color
+	station_material.emission_enabled = false
+	station_material.emission_energy_multiplier = emission_energy
 
-				source_material = \
-					station_mesh.get_active_material(0)
-
-	if source_material is StandardMaterial3D:
-
-		station_material = \
-			source_material.duplicate() as StandardMaterial3D
-
-	else:
-
-		station_material = StandardMaterial3D.new()
-
-		station_material.metallic = 0.15
-		station_material.roughness = 0.45
-
-	# Every station receives its own material
 	station_mesh.material_override = station_material
 
 
@@ -90,40 +75,65 @@ func update_visual(
 	state_name: String,
 	station_title: String
 ) -> void:
-
+	
+	# Ensure that the material exists
+	if station_material == null:
+		initialize_material()
+	
+	# Determine the state color
 	var state_color: Color = available_color
-
+	
 	match state_name:
-
+		
 		"LOCKED":
 			state_color = locked_color
-
+		
 		"AVAILABLE":
 			state_color = available_color
-
+		
 		"ACTIVE":
 			state_color = active_color
-
+		
 		"COMPLETED":
 			state_color = completed_color
-
+		
 		_:
-			push_warning(
-				"Unknown station state: " + state_name
-			)
-
-	# Update the material
+			push_warning("Unknown station state: " + state_name)
+	
+	# Detect competing material assignments
+	if station_mesh.material_override != station_material:
+		
+		print(
+			"[StationVisual] Material conflict detected: ",
+			station_title
+		)
+		
+		station_mesh.material_override = station_material
+	
+	# Update material color
+	station_mesh.material_overlay = null
+	station_mesh.material_override = station_material
 	station_material.albedo_color = state_color
-
-	station_material.emission_enabled = \
-		state_name == "ACTIVE" or \
-		state_name == "COMPLETED"
-
+	
+	# Configure emission
 	station_material.emission = state_color
-
-	station_material.emission_energy_multiplier = \
-		emission_energy
-
+	
+	station_material.emission_enabled = (
+		state_name == "ACTIVE"
+		or state_name == "COMPLETED"
+	)
+	
+	station_material.emission_energy_multiplier = emission_energy
+	
 	# Update the 3D label
-	station_label.text = \
-		station_title + "\n[" + state_name + "]"
+	station_label.text = station_title + "\n[" + state_name + "]"
+	
+	# Diagnostic output
+	print(
+		"[StationVisual] ",
+		station_title,
+		" | State: ",
+		state_name,
+		" | Color: #",
+		state_color.to_html(false)
+	)

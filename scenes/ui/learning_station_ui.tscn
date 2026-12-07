@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://be0e3qbfn5oha"]
+
+[ext_resource type="Script" uid="uid://7lw1ocewhlme" path="res://scenes/ui/learning_station_ui.gd" id="1_d3cwi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6qj3f"]
+bg_color = Color(0.09019608, 0.14117648, 0.19215687, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32156864, 0.41568628, 0.50980395, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_size = 8
+
+[node name="LearningStationUI" type="CanvasLayer" unique_id=516640966]
+layer = 20
+script = ExtResource("1_d3cwi")
+
+[node name="UIRoot" type="Control" parent="." unique_id=1555353750]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundDim" type="ColorRect" parent="UIRoot" unique_id=1437021041]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="UIRoot" unique_id=1161334394]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MainPanel" type="PanelContainer" parent="UIRoot/CenterContainer" unique_id=1585993416]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6qj3f")
+
+[node name="ContentMargin" type="MarginContainer" parent="UIRoot/CenterContainer/MainPanel" unique_id=936323467]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="ContentColumn" type="VBoxContainer" parent="UIRoot/CenterContainer/MainPanel/ContentMargin" unique_id=489093204]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn" unique_id=1830764350]
+layout_mode = 2
+
+[node name="HeaderLabel" type="Label" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn/HeaderRow" unique_id=2084615068]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "EduQuestVR – Learning Station"
+
+[node name="CloseButton" type="Button" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn/HeaderRow" unique_id=605872728]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+focus_mode = 0
+text = "X"
+
+[node name="HeaderSeparator" type="HSeparator" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn" unique_id=121097972]
+layout_mode = 2
+
+[node name="StationTitle" type="Label" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn" unique_id=1909717476]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Python Lists"
+
+[node name="StationState" type="Label" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn" unique_id=1359831703]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.89411765, 0.6039216, 0.19607843, 1)
+text = "ACTIVE"
+
+[node name="StationMetadata" type="Label" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn" unique_id=865980677]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65882355, 0.7294118, 0.79607844, 1)
+text = "Flashcard – Level 1 – 5 min"
+
+[node name="ContentSeparator" type="HSeparator" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn" unique_id=521679732]
+layout_mode = 2
+
+[node name="DescriptionHeading" type="Label" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn" unique_id=1202531693]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54509807, 0.7490196, 0.91764706, 1)
+theme_override_font_sizes/font_size = 14
+text = "DESCRIPTION"
+
+[node name="DescriptionText" type="Label" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn" unique_id=145700440]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Station description"
+autowrap_mode = 3
+
+[node name="ObjectiveHeading" type="Label" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn" unique_id=1821802266]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.54509807, 0.7490196, 0.91764706, 1)
+theme_override_font_sizes/font_size = 14
+text = "LEARNING OBJECTIVE"
+
+[node name="ObjectiveText" type="Label" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn" unique_id=1260130937]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Learning objective"
+autowrap_mode = 3
+
+[node name="TaskPlaceholder" type="Label" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn" unique_id=866196963]
+visible = false
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Learning task placeholder"
+autowrap_mode = 3
+
+[node name="FooterSeparator" type="HSeparator" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn" unique_id=1851173902]
+layout_mode = 2
+
+[node name="ButtonRow" type="HBoxContainer" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn" unique_id=1585786983]
+layout_mode = 2
+
+[node name="CancelButton" type="Button" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn/ButtonRow" unique_id=116700516]
+custom_minimum_size = Vector2(120, 42)
+layout_mode = 2
+focus_mode = 0
+text = "Cancel"
+
+[node name="Spacer" type="Control" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn/ButtonRow" unique_id=1161347298]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContinueButton" type="Button" parent="UIRoot/CenterContainer/MainPanel/ContentMargin/ContentColumn/ButtonRow" unique_id=1277822534]
+custom_minimum_size = Vector2(180, 42)
+layout_mode = 2
+focus_mode = 0
+text = "Continue to task"

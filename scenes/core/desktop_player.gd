@@ -5,6 +5,7 @@
 # Description: First-person desktop controller
 # ==================================================
 
+class_name DesktopPlayer
 extends CharacterBody3D
 
 # Player configuration
@@ -26,6 +27,7 @@ var gravity: float = ProjectSettings.get_setting(
 	"physics/3d/default_gravity"
 )
 
+var controls_enabled: bool = true
 
 # ==================================================
 # Initialization
@@ -46,6 +48,9 @@ func _ready() -> void:
 # ==================================================
 
 func _unhandled_input(event: InputEvent) -> void:
+
+	if not controls_enabled:
+		return
 
 	# Release mouse cursor
 	if event.is_action_pressed("release_mouse"):
@@ -85,6 +90,18 @@ func _unhandled_input(event: InputEvent) -> void:
 # ==================================================
 
 func _physics_process(delta: float) -> void:
+
+	if not controls_enabled:
+
+		velocity.x = 0.0
+		velocity.z = 0.0
+
+		if not is_on_floor():
+			velocity.y -= gravity * delta
+
+		move_and_slide()
+
+		return
 
 	# Gravity
 	if not is_on_floor():
@@ -186,3 +203,34 @@ func update_interaction_hud() -> void:
 		target.interaction_hint,
 		"E"
 	)
+
+# ==================================================
+# Learning session control
+# ==================================================
+
+func set_controls_enabled(enabled: bool) -> void:
+
+	controls_enabled = enabled
+
+	if enabled:
+
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+	else:
+
+		velocity.x = 0.0
+		velocity.z = 0.0
+
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+		interaction_hud.hide_interaction()
+
+	print(
+		"[DesktopPlayer] Controls enabled: ",
+		controls_enabled
+	)
+
+
+func are_controls_enabled() -> bool:
+
+	return controls_enabled
