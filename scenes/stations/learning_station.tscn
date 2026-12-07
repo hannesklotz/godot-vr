@@ -19,6 +19,7 @@ learning_objective = "Define the learning objective here."
 task_type = "flashcard"
 difficulty_level = 1
 estimated_duration = 5
+initial_state = 1
 object_id = "station_template"
 display_name = "Learning Station"
 interaction_hint = "Press E to start learning"

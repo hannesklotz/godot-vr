@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cs2851g8ppjxl" path="res://scenes/environment/learning_lab.tscn" id="1_i4cec"]
 [ext_resource type="PackedScene" uid="uid://dqeagqkr4vg00" path="res://scenes/player/DesktopPlayer.tscn" id="2_2dmjg"]
+[ext_resource type="Script" uid="uid://cs5pfrgmphqxy" path="res://scripts/testing/station_test_controller.gd" id="3_2dmjg"]
 
 [node name="Main" type="Node3D" unique_id=1272194376]
 
@@ -9,3 +10,10 @@
 
 [node name="DesktopPlayer" parent="." unique_id=1600875695 instance=ExtResource("2_2dmjg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 3)
+
+[node name="StationTestController" type="Node" parent="." unique_id=64992035 node_paths=PackedStringArray("stations_container")]
+script = ExtResource("3_2dmjg")
+testing_enabled = false
+stations_container = NodePath("../LearningLab/LearningStations")
+
+[editable path="LearningLab"]

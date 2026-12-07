@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cs2851g8ppjxl"]
 
-[ext_resource type="PackedScene" uid="uid://bpjat8atmm04e" path="res://scenes/objects/interactive_object.tscn" id="1_12cqd"]
 [ext_resource type="PackedScene" uid="uid://dgbih0yh0yro0" path="res://scenes/stations/learning_station.tscn" id="2_b03tr"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jxc4u"]
@@ -48,21 +47,6 @@ visible = false
 layers = 2
 mesh = SubResource("BoxMesh_yklqm")
 
-[node name="InteractiveCube01" parent="." unique_id=414308042 instance=ExtResource("1_12cqd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, -3)
-object_id = "station_001"
-display_name = "Learning Station 1"
-
-[node name="InteractiveCube02" parent="." unique_id=2052570258 instance=ExtResource("1_12cqd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -3)
-object_id = "station_002"
-display_name = "Learning Station 2"
-
-[node name="InteractiveCube03" parent="." unique_id=1343408985 instance=ExtResource("1_12cqd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -3)
-object_id = "station_003"
-display_name = "Learning Station 3"
-
 [node name="LearningStations" type="Node3D" parent="." unique_id=646419133]
 
 [node name="LearningStation01" parent="LearningStations" unique_id=1464237690 instance=ExtResource("2_b03tr")]
@@ -80,6 +64,7 @@ station_description = "Explore ordered and immutable collections in Python and c
 learning_objective = "Explain the difference between mutable and immutable data structures and identify appropriate use cases for tuples."
 task_type = "explore"
 difficulty_level = 2
+initial_state = 0
 object_id = "learning_002"
 display_name = "Python Tuples"
 interaction_hint = "Press E to explore"
@@ -92,6 +77,7 @@ learning_objective = "Identify key-value relationships and distinguish dictionar
 task_type = "classification"
 difficulty_level = 3
 estimated_duration = 7
+initial_state = 0
 object_id = "learning_003"
 display_name = "Python Dictionaries"
 interaction_hint = "Press E to start classification"
