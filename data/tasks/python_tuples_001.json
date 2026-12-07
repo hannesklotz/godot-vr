@@ -1,0 +1,74 @@
+
+{
+	"schema_version": "1.0",
+	"task_id": "python_tuples_001",
+	"station_id": "learning_002",
+	"task_type": "flashcard",
+	"title": "Python Tuples",
+	"description": "Test your knowledge of Python tuples.",
+	"learning_objective": "Create, access and understand immutable Python tuples.",
+	"difficulty_level": 2,
+	"estimated_duration": 5,
+	"questions": [
+		{
+			"question_id": "q001",
+			"question": "Which statement correctly creates a Python tuple?",
+			"answers": [
+				"numbers = [1, 2, 3]",
+				"numbers = {1, 2, 3}",
+				"numbers = (1, 2, 3)",
+                "numbers = \"1, 2, 3\""
+			],
+			"correct_answer": 2,
+			"explanation": "Tuples can be created using comma-separated values enclosed in parentheses."
+		},
+		{
+			"question_id": "q002",
+			"question": "What is the result of values[2] if values = (10, 20, 30)?",
+			"answers": [
+				"10",
+				"30",
+				"20",
+                "IndexError"
+			],
+			"correct_answer": 1,
+			"explanation": "Python uses zero-based indexing. Index 2 accesses the third element."
+		},
+		{
+			"question_id": "q003",
+			"question": "Which statement correctly creates a tuple containing exactly one element?",
+			"answers": [
+				"value = (5)",
+				"value = [5]",
+				"value = {5}",
+                "value = (5,)"
+			],
+			"correct_answer": 3,
+			"explanation": "A single-element tuple requires a trailing comma."
+		},
+		{
+			"question_id": "q004",
+			"question": "What happens when you execute values[0] = 99 on a tuple?",
+			"answers": [
+				"A TypeError occurs.",
+				"The first element changes.",
+				"A new element is appended.",
+                "The tuple becomes a list."
+			],
+			"correct_answer": 0,
+			"explanation": "Tuples are immutable. Their elements cannot be reassigned."
+		},
+		{
+			"question_id": "q005",
+			"question": "What is the result of len((4, 8, 12, 16))?",
+			"answers": [
+				"16",
+				"3",
+				"4",
+                "40"
+			],
+			"correct_answer": 2,
+			"explanation": "The len() function returns the number of elements in the tuple."
+		}
+	]
+}

@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://til8h4lk2su2"]
+
+[ext_resource type="Script" uid="uid://1j7dhxdvaimb" path="res://scenes/ui/learning_progress_ui.gd" id="1_rgrl2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_km13y"]
+bg_color = Color(0.09019608, 0.13725491, 0.18431373, 0.9019608)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3254902, 0.42745098, 0.5137255, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgrl2"]
+bg_color = Color(0.20392157, 0.2509804, 0.32156864, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5axjb"]
+bg_color = Color(0.14509805, 0.54509807, 0.78431374, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="LearningProgressUI" type="CanvasLayer" unique_id=716197174]
+layer = 11
+script = ExtResource("1_rgrl2")
+
+[node name="UIRoot" type="Control" parent="." unique_id=1447624026]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="UIRoot" unique_id=2128482435]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ProgressPanel" type="PanelContainer" parent="UIRoot/MarginContainer" unique_id=1331360021]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_km13y")
+
+[node name="ContentMargin" type="MarginContainer" parent="UIRoot/MarginContainer/ProgressPanel" unique_id=448939880]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Content" type="VBoxContainer" parent="UIRoot/MarginContainer/ProgressPanel/ContentMargin" unique_id=432385492]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="UIRoot/MarginContainer/ProgressPanel/ContentMargin/Content" unique_id=72188399]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94509804, 0.9607843, 0.9764706, 1)
+theme_override_font_sizes/font_size = 22
+text = "Learning Progress"
+
+[node name="Separator" type="HSeparator" parent="UIRoot/MarginContainer/ProgressPanel/ContentMargin/Content" unique_id=1260173978]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ProgressLabel" type="Label" parent="UIRoot/MarginContainer/ProgressPanel/ContentMargin/Content" unique_id=1711214366]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8627451, 0.8980392, 0.92941177, 1)
+theme_override_font_sizes/font_size = 15
+text = "	0 / 3 stations completed (0.0%)"
+
+[node name="ProgressBar" type="ProgressBar" parent="UIRoot/MarginContainer/ProgressPanel/ContentMargin/Content" unique_id=1336734781]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_rgrl2")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5axjb")
+step = 0.1
+show_percentage = false
+
+[node name="StationList" type="VBoxContainer" parent="UIRoot/MarginContainer/ProgressPanel/ContentMargin/Content" unique_id=1879383777]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="CompletionLabel" type="Label" parent="UIRoot/MarginContainer/ProgressPanel/ContentMargin/Content" unique_id=1173904611]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28235295, 0.8352941, 0.6313726, 1)
+text = "Learning environment completed!"
+autowrap_mode = 3

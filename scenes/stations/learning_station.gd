@@ -57,6 +57,8 @@ var difficulty_level: int = 1
 @export_range(1, 60, 1)
 var estimated_duration: int = 5
 
+@export_file("*.json")
+var task_file: String = ""
 
 # ==================================================
 # State configuration
@@ -66,6 +68,10 @@ var estimated_duration: int = 5
 
 @export var initial_state: StationState = \
 	StationState.AVAILABLE
+
+@export_group("Station Progression")
+
+@export var prerequisite_station_ids: Array[String] = []
 
 var _current_state: StationState = \
 	StationState.LOCKED
@@ -437,8 +443,10 @@ func get_station_data() -> Dictionary:
 		"description": station_description,
 		"learning_objective": learning_objective,
 		"task_type": task_type,
+		"task_file": task_file,
 		"difficulty_level": difficulty_level,
 		"estimated_duration": estimated_duration,
+		"prerequisites": get_prerequisite_ids(),
 		"state": get_state_name()
 	}
 
@@ -464,3 +472,38 @@ func print_station_information() -> void:
 
 	print("======================================")
 	print("")
+
+
+# ==================================================
+# Station progression
+# ==================================================
+
+func get_prerequisite_ids() -> Array[String]:
+
+	return prerequisite_station_ids.duplicate()
+
+
+func has_prerequisites() -> bool:
+
+	return not prerequisite_station_ids.is_empty()
+
+
+func requires_station(station_id: String) -> bool:
+
+	return prerequisite_station_ids.has(station_id)
+	
+# ==================================================
+# Learning task file configuration
+# ==================================================
+
+func get_task_file() -> String:
+
+	return task_file
+
+
+func has_task_file() -> bool:
+
+	return (
+		not task_file.is_empty()
+		and FileAccess.file_exists(task_file)
+	)

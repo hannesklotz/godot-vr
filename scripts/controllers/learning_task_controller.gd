@@ -2,8 +2,8 @@
 # ==================================================
 # Project: EduQuestVR
 # Module: LearningTaskController
-# Description: Educational task orchestration
-# Version: Phase 3D
+# Description: Station-specific task orchestration
+# Version: Phase 3E
 # ==================================================
 
 class_name LearningTaskController
@@ -17,10 +17,6 @@ extends Node
 @export var session_controller: LearningSessionController
 
 @export var flashcard_ui: FlashcardTaskUI
-
-@export_file("*.json")
-var task_file: String = \
-	"res://data/tasks/python_lists_001.json"
 
 
 # ==================================================
@@ -94,6 +90,12 @@ func _ready() -> void:
 
 func load_task_file(path: String) -> Dictionary:
 
+	if path.strip_edges().is_empty():
+
+		push_error("[LearningTask] Task file path is empty")
+
+		return {}
+
 	if not FileAccess.file_exists(path):
 
 		push_error("[LearningTask] File not found: " + path)
@@ -107,7 +109,7 @@ func load_task_file(path: String) -> Dictionary:
 
 	if file == null:
 
-		push_error("[LearningTask] Cannot open task file")
+		push_error("[LearningTask] Cannot open task file: " + path)
 
 		return {}
 
@@ -122,8 +124,12 @@ func load_task_file(path: String) -> Dictionary:
 	if error != OK:
 
 		push_error(
-			"[LearningTask] JSON error: "
-			+ json.get_error_message()
+			"[LearningTask] JSON error in " +
+			path +
+			" | Line: " +
+			str(json.get_error_line()) +
+			" | " +
+			json.get_error_message()
 		)
 
 		return {}
@@ -149,6 +155,10 @@ func _on_task_requested(station: LearningStation) -> void:
 
 		return
 
+	if not is_instance_valid(station):
+
+		return
+
 	if not station.is_active():
 
 		return
@@ -157,7 +167,33 @@ func _on_task_requested(station: LearningStation) -> void:
 
 		return
 
-	var data: Dictionary = load_task_file(task_file)
+	# Phase 3E: Obtain task file from active station
+
+	var selected_task_file: String = station.get_task_file()
+	
+	if not station.has_task_file():
+
+		push_error(
+			"[LearningTask] Missing task file for station: " +
+			station.object_id +
+			" | Path: " +
+			selected_task_file
+		)
+
+		station.cancel_station()
+
+		return
+
+	print(
+		"[LearningTask] Loading task for: ",
+		station.object_id,
+		" | File: ",
+		selected_task_file
+	)
+
+	var data: Dictionary = load_task_file(
+		selected_task_file
+	)
 
 	if data.is_empty():
 
@@ -165,16 +201,20 @@ func _on_task_requested(station: LearningStation) -> void:
 
 		return
 
+	# Validate station assignment
+
 	if str(data.get("station_id", "")) != station.object_id:
 
 		push_warning(
-			"[LearningTask] No task configured for station: "
-			+ station.object_id
+			"[LearningTask] Task station ID mismatch: " +
+			station.object_id
 		)
 
 		station.cancel_station()
 
 		return
+
+	# Validate task type
 
 	if station.task_type != "flashcard":
 
@@ -183,6 +223,16 @@ func _on_task_requested(station: LearningStation) -> void:
 		station.cancel_station()
 
 		return
+
+	if str(data.get("task_type", "")) != station.task_type:
+
+		push_warning("[LearningTask] JSON task type mismatch")
+
+		station.cancel_station()
+
+		return
+
+	# Create task instance
 
 	var task: FlashcardTask = FlashcardTask.new()
 
@@ -291,7 +341,7 @@ func _on_finish_requested() -> void:
 	if not active_task.is_completed():
 		return
 
-	if active_station == null:
+	if not is_instance_valid(active_station):
 		return
 
 	var result: Dictionary = active_task.get_result()
@@ -299,6 +349,7 @@ func _on_finish_requested() -> void:
 	var station: LearningStation = active_station
 
 	# Clear task references before station signals execute
+
 	active_task = null
 	active_station = null
 
@@ -338,7 +389,7 @@ func _on_cancel_requested() -> void:
 
 	flashcard_ui.close_task()
 
-	if station != null and station.is_active():
+	if is_instance_valid(station) and station.is_active():
 
 		station.cancel_station()
 

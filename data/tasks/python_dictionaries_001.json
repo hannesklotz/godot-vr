@@ -1,0 +1,74 @@
+
+{
+	"schema_version": "1.0",
+	"task_id": "python_dictionaries_001",
+	"station_id": "learning_003",
+	"task_type": "flashcard",
+	"title": "Python Dictionaries",
+	"description": "Test your knowledge of Python dictionaries.",
+	"learning_objective": "Create, access and modify key-value collections using Python dictionaries.",
+	"difficulty_level": 3,
+	"estimated_duration": 5,
+	"questions": [
+		{
+			"question_id": "q001",
+			"question": "Which statement correctly creates a Python dictionary?",
+			"answers": [
+				"student = [\"name\", \"Anna\"]",
+				"student = {\"name\": \"Anna\"}",
+				"student = (\"name\", \"Anna\")",
+                "student = {\"name\", \"Anna\"}"
+			],
+			"correct_answer": 1,
+			"explanation": "Dictionaries store key-value pairs separated by colons."
+		},
+		{
+			"question_id": "q002",
+			"question": "What is the result of student[\"age\"] if student = {\"name\": \"Anna\", \"age\": 17}?",
+			"answers": [
+				"Anna",
+				"age",
+				"0",
+                "17"
+			],
+			"correct_answer": 3,
+			"explanation": "Dictionary values are accessed using their corresponding keys."
+		},
+		{
+			"question_id": "q003",
+			"question": "Which statement adds the key grade with the value 1 to an existing dictionary student?",
+			"answers": [
+				"student[\"grade\"] = 1",
+				"student.append(1)",
+				"student.add(\"grade\", 1)",
+                "student[1] = \"grade\""
+			],
+			"correct_answer": 0,
+			"explanation": "Assigning a value to a new dictionary key creates a new key-value pair."
+		},
+		{
+			"question_id": "q004",
+			"question": "Which method returns a view of all dictionary keys?",
+			"answers": [
+				"values()",
+				"items()",
+				"keys()",
+                "get()"
+			],
+			"correct_answer": 2,
+			"explanation": "The keys() method returns a view containing the dictionary keys."
+		},
+		{
+			"question_id": "q005",
+			"question": "What happens if an existing dictionary key is assigned a new value?",
+			"answers": [
+				"A duplicate key is created.",
+				"The existing value is replaced.",
+				"The dictionary becomes immutable.",
+                "A TypeError always occurs."
+			],
+			"correct_answer": 1,
+			"explanation": "Dictionary keys are unique. Assigning a new value to an existing key replaces its previous value."
+		}
+	]
+}
