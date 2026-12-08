@@ -50,18 +50,17 @@ mesh = SubResource("BoxMesh_yklqm")
 [node name="LearningStations" type="Node3D" parent="." unique_id=646419133]
 
 [node name="LearningStation01" parent="LearningStations" unique_id=1464237690 instance=ExtResource("2_b03tr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.5, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -5)
 station_title = "Python Lists"
 station_description = "Learn how Python lists store ordered and mutable collections of elements."
 learning_objective = "Create, access and modify Python lists using indices and common list methods."
 difficulty_level = 2
 task_file = "res://data/tasks/python_lists_001.json"
-prerequisite_station_ids = Array[String]([])
 object_id = "learning_001"
 display_name = "Python Lists"
 
 [node name="LearningStation02" parent="LearningStations" unique_id=129116800 instance=ExtResource("2_b03tr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
 station_title = "Python Tuples"
 station_description = "Explore ordered and immutable collections in Python and compare tuples with lists."
 learning_objective = "Explain the difference between mutable and immutable data structures and identify appropriate use cases for tuples."
@@ -74,7 +73,7 @@ display_name = "Python Tuples"
 interaction_hint = "Press E to explore"
 
 [node name="LearningStation03" parent="LearningStations" unique_id=965053081 instance=ExtResource("2_b03tr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.5, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5)
 station_title = "Python Dictionaries"
 station_description = "Discover how Python dictionaries organize information using key-value pairs."
 learning_objective = "Identify key-value relationships and distinguish dictionaries from lists and tuples."

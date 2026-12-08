@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dehionj5sx4x3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jxc4u"]
+size = Vector3(20, 0.2, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qgcb2"]
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_ssakh"]
+size = Vector3(20, 0.2, 20)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jxc4u"]
+
+[sub_resource type="Sky" id="Sky_ssakh"]
+sky_material = SubResource("ProceduralSkyMaterial_jxc4u")
+
+[sub_resource type="Environment" id="Environment_yklqm"]
+background_mode = 2
+sky = SubResource("Sky_ssakh")
+
+[node name="LearningLabTemplate" type="Node3D" unique_id=1472478301]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=857660396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=2111786826]
+shape = SubResource("BoxShape3D_jxc4u")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1143852765]
+material_override = SubResource("StandardMaterial3D_qgcb2")
+mesh = SubResource("BoxMesh_ssakh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1555943158]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1108854355]
+environment = SubResource("Environment_yklqm")
+
+[node name="LearningStations" type="Node3D" parent="." unique_id=646419133]
+
+[node name="PlayerSpawn" type="Marker3D" parent="." unique_id=2108817348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+gizmo_extents = 0.5

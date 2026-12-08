@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dkrbdkdrp825m"]
+
+[ext_resource type="Script" uid="uid://c31fvd4t8v3jm" path="res://scripts/tests/learning_environment_generator_test_controller.gd" id="1_p2myi"]
+
+[node name="LearningEnvironmentGeneratorTest" type="Node3D" unique_id=126809283 node_paths=PackedStringArray("environment_container", "overview_camera", "spawn_camera")]
+script = ExtResource("1_p2myi")
+environment_container = NodePath("GeneratedEnvironmentContainer")
+overview_camera = NodePath("OverviewCamera")
+spawn_camera = NodePath("SpawnCamera")
+
+[node name="GeneratedEnvironmentContainer" type="Node3D" parent="." unique_id=752333275]
+
+[node name="OverviewCamera" type="Camera3D" parent="." unique_id=1470600775]
+transform = Transform3D(1, 0, 0, 0, 0.8141155, 0.58070296, 0, -0.58070296, 0.8141155, 0, 10, 14)
+current = true
+far = 100.0
+
+[node name="SpawnCamera" type="Camera3D" parent="." unique_id=1545893040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 5)
+far = 100.0

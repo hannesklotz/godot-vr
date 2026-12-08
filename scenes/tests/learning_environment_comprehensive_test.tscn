@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dh164vur31i74"]
+
+[ext_resource type="Script" uid="uid://dd4q52uv4f1o3" path="res://scripts/tests/learning_environment_comprehensive_test_controller.gd" id="1_f4lfr"]
+
+[node name="LearningEnvironmentComprehensiveTest" type="Node" unique_id=1747710819]
+script = ExtResource("1_f4lfr")
