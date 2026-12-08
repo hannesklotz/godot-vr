@@ -1,0 +1,126 @@
+
+{
+	"schema_version": "1.0",
+
+	"metadata": {
+		"environment_id": "python_data_structures_001",
+		"title": "Python Data Structures",
+		"description": "An interactive learning environment introducing fundamental Python data structures.",
+		"domain": "Computer Science",
+		"topic": "Python Data Structures",
+		"language": "en",
+		"target_audience": "Upper secondary technical education",
+		"difficulty_level": 2,
+		"estimated_duration": 15,
+		"content_version": "1.0.0"
+	},
+
+	"learning_objectives": [
+		{
+			"objective_id": "objective_001",
+			"description": "Create, access and modify Python lists using indices and common list methods."
+		},
+		{
+			"objective_id": "objective_002",
+			"description": "Create and access Python tuples and understand their immutability."
+		},
+		{
+			"objective_id": "objective_003",
+			"description": "Create, access and modify Python dictionaries using keys and values."
+		}
+	],
+
+	"environment": {
+		"template_id": "learning_lab",
+		"layout_mode": "manual",
+
+		"player_spawn": {
+			"position": [0.0, 0.0, 5.0],
+			"rotation_degrees": [0.0, 0.0, 0.0]
+		}
+	},
+
+	"progression": {
+		"mode": "prerequisite_based",
+		"completion_policy": "all_stations"
+	},
+
+	"stations": [
+		{
+			"station_id": "learning_001",
+			"station_title": "Python Lists",
+			"station_description": "Learn how Python lists store ordered and mutable collections of elements.",
+
+			"learning_objective_ids": [
+                "objective_001"
+			],
+
+			"task_type": "flashcard",
+			"task_file": "res://data/tasks/python_lists_001.json",
+
+			"difficulty_level": 2,
+			"estimated_duration": 5,
+
+			"initial_state": "AVAILABLE",
+
+			"prerequisite_station_ids": [],
+
+			"transform": {
+				"position": [-4.0, 0.0, 0.0],
+				"rotation_degrees": [0.0, 0.0, 0.0]
+			}
+		},
+		{
+			"station_id": "learning_002",
+			"station_title": "Python Tuples",
+			"station_description": "Learn how Python tuples store ordered and immutable collections of elements.",
+
+			"learning_objective_ids": [
+                "objective_002"
+			],
+
+			"task_type": "flashcard",
+			"task_file": "res://data/tasks/python_tuples_001.json",
+
+			"difficulty_level": 2,
+			"estimated_duration": 5,
+
+			"initial_state": "LOCKED",
+
+			"prerequisite_station_ids": [
+                "learning_001"
+			],
+
+			"transform": {
+				"position": [0.0, 0.0, 0.0],
+				"rotation_degrees": [0.0, 0.0, 0.0]
+			}
+		},
+		{
+			"station_id": "learning_003",
+			"station_title": "Python Dictionaries",
+			"station_description": "Learn how Python dictionaries store and manage data using key-value pairs.",
+
+			"learning_objective_ids": [
+                "objective_003"
+			],
+
+			"task_type": "flashcard",
+			"task_file": "res://data/tasks/python_dictionaries_001.json",
+
+			"difficulty_level": 3,
+			"estimated_duration": 5,
+
+			"initial_state": "LOCKED",
+
+			"prerequisite_station_ids": [
+                "learning_002"
+			],
+
+			"transform": {
+				"position": [4.0, 0.0, 0.0],
+				"rotation_degrees": [0.0, 0.0, 0.0]
+			}
+		}
+	]
+}
