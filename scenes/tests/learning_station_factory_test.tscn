@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bcfyf5m1aj6dr"]
+
+[ext_resource type="Script" uid="uid://culsnqi0iyn0" path="res://scripts/tests/learning_station_factory_test_controller.gd" id="1_xxm22"]
+
+[node name="LearningStationFactoryTest" type="Node3D" unique_id=617052636 node_paths=PackedStringArray("stations_container")]
+script = ExtResource("1_xxm22")
+stations_container = NodePath("GeneratedStations")
+
+[node name="GeneratedStations" type="Node3D" parent="." unique_id=55904509]
